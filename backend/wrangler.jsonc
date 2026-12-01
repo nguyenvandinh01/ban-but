@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler-config.json",
+
+  "name": "penstore-api",
+  "main": "src/index.ts",
+  // Khớp với bản workerd đi kèm Wrangler 4.169.x (2026-11-27).
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Cấu hình LOCAL (Miniflare). Không chứa resource ID thật.
+  "vars": {
+    "ALLOWED_ORIGIN": "http://localhost:5173,http://localhost:5174",
+    "IMAGE_BASE_URL": "http://localhost:8787/images"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "D1_DATABASE",
+      "database_name": "penstore-db",
+      "migrations_dir": "../database/migrations"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "KV_CACHE"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "R2_BUCKET",
+      "bucket_name": "penstore-images"
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  },
+
+  // Cấu hình PRODUCTION — resource ID thật (không phải secret).
+  // Triển khai: npx wrangler deploy --env production  (từ backend)
+  // Secret JWT_SECRET đặt bằng: npx wrangler secret put JWT_SECRET --env production
+  "env": {
+    "production": {
+      "vars": {
+        "ALLOWED_ORIGIN": "https://penstore.pages.dev,https://51fe4375.penstore.pages.dev",
+        "IMAGE_BASE_URL": "https://penstore-api-production.zoro9x9x9x.workers.dev/images"
+      },
+      "d1_databases": [
+        {
+          "binding": "D1_DATABASE",
+          "database_name": "penstore-db",
+          "database_id": "7f069be2-2642-4283-9ac9-e7daa358ace5",
+          "migrations_dir": "../database/migrations"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "KV_CACHE",
+          "id": "a034303e07e441ec87a675bebe5e937d"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "R2_BUCKET",
+          "bucket_name": "penstore-images"
+        }
+      ],
+      "observability": {
+        "enabled": true
+      }
+    }
+  }
+}

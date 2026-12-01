@@ -1,0 +1,39 @@
+{
+  "name": "penstore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PenStore - Website bán bút trực tuyến (React + Hono + Cloudflare)",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @penstore/api",
+    "dev:web": "npm run dev -w @penstore/web",
+    "typecheck": "npm run typecheck -w @penstore/shared && npm run typecheck -w @penstore/api && npm run typecheck -w @penstore/web",
+    "typecheck:api": "npm run typecheck -w @penstore/api",
+    "typecheck:web": "npm run typecheck -w @penstore/web",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "npm run build -w @penstore/api",
+    "build:web": "npm run build -w @penstore/web",
+    "db:generate": "npm run db:generate -w @penstore/api",
+    "db:migrate:local": "npm run db:migrate:local -w @penstore/api",
+    "cf:types": "npm run cf:types -w @penstore/api"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "concurrently": "^10.0.7",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261127.1": true
+  }
+}

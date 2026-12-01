@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "01 · FRONTEND (React + Vite)",
+      "path": "frontend"
+    },
+    {
+      "name": "02 · BACKEND (Hono + Cloudflare Worker)",
+      "path": "backend"
+    },
+    {
+      "name": "03 · SHARED (DTO / enum dùng chung)",
+      "path": "packages/shared"
+    },
+    {
+      "name": "04 · DATABASE (migration + seed)",
+      "path": "database"
+    },
+    {
+      "name": "05 · DOCS",
+      "path": "docs"
+    },
+    {
+      "name": "06 · SCRIPTS (test + deploy checks)",
+      "path": "scripts"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.wrangler": true,
+      "**/.generated.sql": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.wrangler": true
+    }
+  }
+}

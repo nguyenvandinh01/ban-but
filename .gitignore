@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Local Cloudflare state (Miniflare / Wrangler)
+.wrangler/
+.dev.vars
+.production-seed.env
+.hero-image.env
+database/seed/.generated.sql
+
+# Environment files (giữ lại các file *.example)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Tooling / OS
+.vite/
+coverage/
+.DS_Store
+Thumbs.db
+*.log

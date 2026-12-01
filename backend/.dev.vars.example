@@ -1,0 +1,9 @@
+# Sao chép sang apps/api/.dev.vars (đã nằm trong .gitignore).
+# Chỉ dùng cho wrangler dev / seed local. Không commit giá trị secret thật.
+JWT_SECRET=replace-with-a-long-random-secret
+
+# Tài khoản tạo bởi database/seed/seed.ts (đổi trước khi chạy seed)
+ADMIN_EMAIL=admin@penstore.local
+ADMIN_PASSWORD=change-me-admin-password
+CUSTOMER_EMAIL=khach@penstore.local
+CUSTOMER_PASSWORD=change-me-customer-password

@@ -1,0 +1,33 @@
+{
+  "name": "@penstore/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "tsc --noEmit && wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "cf:types": "wrangler types --env-interface Env",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply D1_DATABASE --local",
+    "db:seed:generate": "tsx ../database/seed/seed.ts",
+    "db:seed:local": "npm run db:seed:generate && wrangler d1 execute D1_DATABASE --local --file ../database/seed/.generated.sql",
+    "test:smoke": "node ../scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.9.1",
+    "@penstore/shared": "*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "wrangler": "^4.169.1"
+  }
+}
